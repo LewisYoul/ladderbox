@@ -27,6 +27,70 @@ CREATE TABLE public.ar_internal_metadata (
 
 
 --
+-- Name: box_users; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.box_users (
+    id bigint NOT NULL,
+    box_id bigint NOT NULL,
+    user_id bigint NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: box_users_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.box_users_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: box_users_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.box_users_id_seq OWNED BY public.box_users.id;
+
+
+--
+-- Name: boxes; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.boxes (
+    id bigint NOT NULL,
+    round_id bigint NOT NULL,
+    number integer NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: boxes_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.boxes_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: boxes_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.boxes_id_seq OWNED BY public.boxes.id;
+
+
+--
 -- Name: leagues; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -164,6 +228,20 @@ ALTER SEQUENCE public.users_id_seq OWNED BY public.users.id;
 
 
 --
+-- Name: box_users id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.box_users ALTER COLUMN id SET DEFAULT nextval('public.box_users_id_seq'::regclass);
+
+
+--
+-- Name: boxes id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.boxes ALTER COLUMN id SET DEFAULT nextval('public.boxes_id_seq'::regclass);
+
+
+--
 -- Name: leagues id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -197,6 +275,22 @@ ALTER TABLE ONLY public.users ALTER COLUMN id SET DEFAULT nextval('public.users_
 
 ALTER TABLE ONLY public.ar_internal_metadata
     ADD CONSTRAINT ar_internal_metadata_pkey PRIMARY KEY (key);
+
+
+--
+-- Name: box_users box_users_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.box_users
+    ADD CONSTRAINT box_users_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: boxes boxes_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.boxes
+    ADD CONSTRAINT boxes_pkey PRIMARY KEY (id);
 
 
 --
@@ -240,6 +334,41 @@ ALTER TABLE ONLY public.users
 
 
 --
+-- Name: index_box_users_on_box_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_box_users_on_box_id ON public.box_users USING btree (box_id);
+
+
+--
+-- Name: index_box_users_on_box_id_and_user_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_box_users_on_box_id_and_user_id ON public.box_users USING btree (box_id, user_id);
+
+
+--
+-- Name: index_box_users_on_user_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_box_users_on_user_id ON public.box_users USING btree (user_id);
+
+
+--
+-- Name: index_boxes_on_round_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_boxes_on_round_id ON public.boxes USING btree (round_id);
+
+
+--
+-- Name: index_boxes_on_round_id_and_number; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_boxes_on_round_id_and_number ON public.boxes USING btree (round_id, number);
+
+
+--
 -- Name: index_rounds_on_league_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -268,11 +397,35 @@ CREATE UNIQUE INDEX index_users_on_email_address ON public.users USING btree (em
 
 
 --
+-- Name: box_users fk_rails_371eed79a2; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.box_users
+    ADD CONSTRAINT fk_rails_371eed79a2 FOREIGN KEY (box_id) REFERENCES public.boxes(id);
+
+
+--
 -- Name: sessions fk_rails_758836b4f0; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.sessions
     ADD CONSTRAINT fk_rails_758836b4f0 FOREIGN KEY (user_id) REFERENCES public.users(id);
+
+
+--
+-- Name: box_users fk_rails_8148320020; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.box_users
+    ADD CONSTRAINT fk_rails_8148320020 FOREIGN KEY (user_id) REFERENCES public.users(id);
+
+
+--
+-- Name: boxes fk_rails_e440a76b75; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.boxes
+    ADD CONSTRAINT fk_rails_e440a76b75 FOREIGN KEY (round_id) REFERENCES public.rounds(id);
 
 
 --
@@ -290,6 +443,7 @@ ALTER TABLE ONLY public.rounds
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260605120556'),
 ('20260605113959'),
 ('20260605112902'),
 ('20260605112149'),

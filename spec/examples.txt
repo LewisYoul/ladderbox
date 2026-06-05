@@ -1,0 +1,12 @@
+example_id                                            | status  | run_time        |
+----------------------------------------------------- | ------- | --------------- |
+./spec/models/box_spec.rb[1:1:1:1]                    | passed  | 0.06851 seconds |
+./spec/models/box_user_spec.rb[1:1:1]                 | unknown |                 |
+./spec/models/round_spec.rb[1:1:1:1]                  | unknown |                 |
+./spec/models/round_spec.rb[1:1:1:2]                  | unknown |                 |
+./spec/services/leagues/league_creator_spec.rb[1:1]   | passed  | 0.11032 seconds |
+./spec/services/leagues/league_creator_spec.rb[1:2]   | passed  | 0.02275 seconds |
+./spec/services/leagues/league_creator_spec.rb[1:3:1] | passed  | 0.08853 seconds |
+./spec/services/leagues/league_creator_spec.rb[1:3:2] | passed  | 0.1153 seconds  |
+./spec/services/leagues/league_creator_spec.rb[1:4:1] | passed  | 0.09611 seconds |
+./spec/services/leagues/league_creator_spec.rb[1:4:2] | passed  | 0.0878 seconds  |
